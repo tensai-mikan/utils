@@ -97,7 +97,7 @@ for obj_id in sorted(objects.keys()):
     
     text_section = obj["sub_sections"].get("0", {})
     if text_section.get("effect.name") == "テキスト":
-        obj["text"] = text_section.get("テキスト", "").replace(r"\n", "\n")
+        obj["text"] = str(text_section.get("テキスト", "")).replace(r"\n", "\n")
         if obj["text"]:
             text_objects.append(obj)
 
